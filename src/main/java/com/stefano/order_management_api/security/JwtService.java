@@ -2,6 +2,7 @@ package com.stefano.order_management_api.security;
 
 import java.security.Key;
 import java.util.Date;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -41,8 +42,8 @@ public class JwtService {
         return extractAllClaims(token).get("role",String.class);
     }
 
-    public String extractUserId(String token) {
-        return extractAllClaims(token).get("userId",String.class);
+    public UUID extractUserId(String token) {
+        return extractAllClaims(token).get("userId",UUID.class);
     }
     
     public boolean isTokenValid(String token) {

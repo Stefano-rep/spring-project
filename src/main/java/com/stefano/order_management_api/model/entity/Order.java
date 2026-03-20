@@ -1,5 +1,7 @@
 package com.stefano.order_management_api.model.entity;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -7,6 +9,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -17,33 +21,39 @@ public class Order {
     @GeneratedValue  
     private UUID id;
 
-    private String product;
-
-    private double price;
-
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
 
+    @ManyToMany
+    @JoinTable(
+        name= "order_products",
+        joinColumns = @JoinColumn(name="order_id"),
+        inverseJoinColumns = @JoinColumn(name = "product_id")
+    )
+    private List<Product> products;
+
+    private BigDecimal totalPrice;
+
     public Order() {
     }
 
-    public Order( String product, double price, User user) {
-        this.product = product;
-        this.price = price;
+    public Order( User user) {
         this.user = user;
+    }
+
+    public Order(User user,List<Product> products,BigDecimal totalPrice){
+        this.user = user;
+        this.products = products;
+        this.totalPrice = totalPrice;
     }
 
     public UUID getId() {
         return id;
     }
 
-    public String getProduct() {
-        return product;
-    }
-
-    public double getPrice() {
-        return price;
+    public List<Product> getProducts() {
+        return this.products;
     }
 
     public User getUser() {

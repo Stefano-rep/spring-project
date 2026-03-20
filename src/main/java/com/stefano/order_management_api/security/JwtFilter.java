@@ -2,6 +2,7 @@ package com.stefano.order_management_api.security;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -42,8 +43,10 @@ public class JwtFilter  extends OncePerRequestFilter {
             if(email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 if(jwtService.isTokenValid(token)) {
                     String role = jwtService.extractRole(token);
+                    UUID userId = jwtService.extractUserId(token);
                     SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
-                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(email, null, List.of(authority));
+                    CustomUserPrincipal principal = new CustomUserPrincipal(userId, email, role);
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(principal, null, List.of(authority));
                     authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }

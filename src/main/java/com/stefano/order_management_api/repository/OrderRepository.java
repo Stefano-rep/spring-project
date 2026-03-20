@@ -9,4 +9,5 @@ import com.stefano.order_management_api.model.entity.Order;
 
 public interface  OrderRepository extends JpaRepository<Order, UUID> {
     List<Order> findByUserId(UUID userId);
+    List<Order> findByUserEmail(String email);
 }
